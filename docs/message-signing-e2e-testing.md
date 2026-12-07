@@ -8,7 +8,7 @@ This repository already has useful message-signing coverage, but it is split acr
 - [Tests/Runtime/ApproovDefaultMessageSigningTests.cs](../Tests/Runtime/ApproovDefaultMessageSigningTests.cs) checks RFC 9421 header generation, optional header coverage, and `Content-Digest` generation.
 - [Samples~/ShapesApp/Scripts/ShapesApp.cs](../Samples~/ShapesApp/Scripts/ShapesApp.cs) exercises the real request pipeline for both `UnityWebRequest` and `HttpClient`.
 
-What is still missing in this repo is a backend under our control that validates the actual signed request produced by the package. The internal Cloudflare worker at `approov/internal-adrian/internal-verifier-worker` is a good fit for that gap.
+What is still missing in this repo is a backend under our control that validates the actual signed request produced by the package. An internal Cloudflare verifier worker fills that gap. It is not part of this repository.
 
 ## Current Review
 
@@ -61,13 +61,11 @@ Recommended minimum matrix:
 
 ## Cloudflare Worker Setup
 
-The referenced worker already has the right verification logic. Treat the following as the expected setup flow and verify it in your own environment:
+The verifier worker already has the right verification logic. Treat the following as the expected setup flow and verify it in your own environment.
 
-Suggested setup flow:
+From the worker's folder:
 
 ```bash
-git clone https://github.com/approov/internal-adrian.git
-cd internal-adrian/internal-verifier-worker
 npm install
 npm test
 ```
